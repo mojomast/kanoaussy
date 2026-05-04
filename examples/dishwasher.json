@@ -1,0 +1,33 @@
+{
+  "title": "Choose a shared countertop dishwasher",
+  "category": "appliance",
+  "budget_min": 250,
+  "budget_max": 520,
+  "safety_notes": "Follow manufacturer installation, electrical, plumbing, and rental rules.",
+  "participants": [
+    {"id":"primary", "name":"Primary cook", "segment":"primary user", "importance":5, "safety_role":true},
+    {"id":"payer", "name":"Budget holder", "segment":"payer", "importance":3}
+  ],
+  "features": [
+    {"id":"fits", "label":"Fits under cabinet and faucet", "constraint":true},
+    {"id":"quiet", "label":"Quiet cycle"},
+    {"id":"smart", "label":"App-controlled smart cycle", "privacy_burden":true, "maintenance_burden":true}
+  ],
+  "responses": [
+    {"feature_id":"fits", "participant_id":"primary", "functional":"expect", "dysfunctional":"dislike", "confidence":5},
+    {"feature_id":"quiet", "participant_id":"primary", "functional":"like", "dysfunctional":"dislike", "confidence":4},
+    {"feature_id":"smart", "participant_id":"primary", "functional":"dislike", "dysfunctional":"neutral", "confidence":4}
+  ],
+  "options": [
+    {"id":"basic", "name":"Basic compact", "price":310},
+    {"id":"plus", "name":"Quiet Plus", "price":430}
+  ],
+  "evidence": [
+    {"option_id":"basic", "feature_id":"fits", "present":true, "presence_level":1, "performance_value":1},
+    {"option_id":"basic", "feature_id":"quiet", "present":false, "presence_level":0, "performance_value":0},
+    {"option_id":"basic", "feature_id":"smart", "present":false, "presence_level":0, "performance_value":0},
+    {"option_id":"plus", "feature_id":"fits", "present":true, "presence_level":1, "performance_value":1},
+    {"option_id":"plus", "feature_id":"quiet", "present":true, "presence_level":1, "performance_value":8},
+    {"option_id":"plus", "feature_id":"smart", "present":false, "presence_level":0, "performance_value":0}
+  ]
+}

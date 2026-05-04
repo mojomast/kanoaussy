@@ -1,0 +1,29 @@
+name: Kanoa Feature Satisfaction Map
+description: Analyze household purchase feature expectations with a Go Kano-model report generator.
+author: mojomast
+inputs:
+  input:
+    description: JSON decision case file or directory in the repository.
+    required: false
+    default: .kanoa
+  output:
+    description: Markdown or JSON report path to write.
+    required: false
+    default: KANOA-REPORT.md
+  format:
+    description: Report format: markdown or json.
+    required: false
+    default: markdown
+runs:
+  using: composite
+  steps:
+    - name: Set up Go
+      uses: actions/setup-go@v5
+      with:
+        go-version: '1.24.x'
+    - name: Build Kanoa
+      shell: bash
+      run: go build -o "$RUNNER_TEMP/kanoa" "${{ github.action_path }}"
+    - name: Run Kanoa analysis
+      shell: bash
+      run: "$RUNNER_TEMP/kanoa" --input "${{ inputs.input }}" --output "${{ inputs.output }}" --format "${{ inputs.format }}"
